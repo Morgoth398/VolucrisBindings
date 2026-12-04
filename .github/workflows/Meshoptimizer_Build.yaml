@@ -76,29 +76,6 @@ jobs:
           name: ${{ github.workflow }}_macOs_Arm64_Artifacts
           path: binaries/lib${{ env.SHARED_LIBRARY_FILE_NAME }}*.dylib
 
-  macOs_x64:
-    runs-on: macos-26-intel
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v7
-      - name: Get Latest CMake
-        uses: lukka/get-cmake@latest
-      - name: Configure CMake
-        run: cmake -S $SOURCE_DIRECTORY -B build -DMESHOPT_BUILD_SHARED_LIBS=ON
-      - name: Build CMake
-        run: cmake --build build --config Release
-      - name: Install CMake
-        run: cmake --install build --prefix install
-      - name: Find And Copy Real Files
-        run: |
-          mkdir -p binaries
-          find install -type f -exec cp {} binaries/ \;
-      - name: Upload Artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ github.workflow }}_macOs_x64_Artifacts
-          path: binaries/lib${{ env.SHARED_LIBRARY_FILE_NAME }}*.dylib
-
   Windows_x64:
     runs-on: windows-2025
     steps:
@@ -123,7 +100,7 @@ jobs:
           path: binaries/${{ env.SHARED_LIBRARY_FILE_NAME }}*.dll
 
   Combine_Artifacts:
-    needs: [Linux_x64, Linux_Arm64, macOs_Arm64, macOs_x64, Windows_x64]
+    needs: [Linux_x64, Linux_Arm64, macOs_Arm64, Windows_x64]
     runs-on: ubuntu-latest
     steps:
       - name: Download All Artifacts
@@ -142,5 +119,4 @@ jobs:
             ${{ github.workflow }}_Linux_x64_Artifacts
             ${{ github.workflow }}_Linux_Arm64_Artifacts
             ${{ github.workflow }}_macOs_Arm64_Artifacts
-            ${{ github.workflow }}_macOs_x64_Artifacts
             ${{ github.workflow }}_Windows_x64_Artifacts
