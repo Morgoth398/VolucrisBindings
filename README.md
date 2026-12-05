@@ -22,7 +22,7 @@ For examples on how to use each bindings see the `README.md` in the respective m
 		<dependency>
 			<groupId>io.github.morgoth398</groupId>
 			<artifactId>VolucrisBindings</artifactId>
-			<version>3.0.0</version>
+			<version>4.0.0</version>
 			<scope>import</scope>
 			<type>pom</type>
 		</dependency>
@@ -38,7 +38,7 @@ and for every module that should be included
 ```
 
 # Building The Project
-1. Download [Java 26](https://adoptium.net/temurin/releases?version=26&mode=filter&os=any&arch=any)
+1. Download [Java 27](https://adoptium.net/temurin/releases?version=27&mode=filter&os=any&arch=any)
 2. Download the sources or clone the repo
 
 ### Using The Terminal
