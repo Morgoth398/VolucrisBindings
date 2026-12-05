@@ -194,7 +194,7 @@
 		<module>VolucrisBindings-Meshoptimizer</module>
 	</modules>
 	<properties>
-		<revision>3.0.0</revision>
+		<revision>4.0.0</revision>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
