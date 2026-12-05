@@ -4,7 +4,7 @@ This project provides Java Bindings for various C/C++ libraries using the Java F
 Each binding has a dependency on the Core-Module. It contains the utility class [FFMUtils](./VolucrisBindings-Core/src/main/java/volucris/bindings/core/FFMUtils.java) used for loading native functions and functions pointers as well as `Native*Array` classes as a replacement for the old buffer api.
 
 # Supported Platforms
-Windows (x64), Linux (x64 and arm64) and Mac (x64 and arm64) are directly supported. 
+Windows (x64), Linux (x64 and arm64) and Mac (arm64) are directly supported. 
 
 All native libraries were build using github workflows that can be found in this [folder](./.github/workflows/).
 
