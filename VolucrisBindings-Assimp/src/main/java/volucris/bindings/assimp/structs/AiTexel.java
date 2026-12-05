@@ -130,18 +130,18 @@ public final class AiTexel
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiTexel> array(Arena arena, int count) {
+    public static NativeStructArray<AiTexel> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiTexel(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiTexel> array(Arena arena, AiTexel... structs) {
+    public static NativeStructArray<AiTexel> array(SegmentAllocator allocator, AiTexel... structs) {
         NativeStructArray<AiTexel> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiTexel(segment),
             structs.length

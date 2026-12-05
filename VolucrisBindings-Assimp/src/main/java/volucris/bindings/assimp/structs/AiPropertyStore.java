@@ -90,18 +90,18 @@ public final class AiPropertyStore
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiPropertyStore> array(Arena arena, int count) {
+    public static NativeStructArray<AiPropertyStore> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiPropertyStore(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiPropertyStore> array(Arena arena, AiPropertyStore... structs) {
+    public static NativeStructArray<AiPropertyStore> array(SegmentAllocator allocator, AiPropertyStore... structs) {
         NativeStructArray<AiPropertyStore> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiPropertyStore(segment),
             structs.length

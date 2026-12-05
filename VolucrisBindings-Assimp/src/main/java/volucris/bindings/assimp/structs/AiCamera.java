@@ -339,18 +339,18 @@ public final class AiCamera
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiCamera> array(Arena arena, int count) {
+    public static NativeStructArray<AiCamera> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiCamera(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiCamera> array(Arena arena, AiCamera... structs) {
+    public static NativeStructArray<AiCamera> array(SegmentAllocator allocator, AiCamera... structs) {
         NativeStructArray<AiCamera> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiCamera(segment),
             structs.length

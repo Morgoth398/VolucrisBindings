@@ -305,18 +305,18 @@ public final class AiMatrix4x4
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiMatrix4x4> array(Arena arena, int count) {
+    public static NativeStructArray<AiMatrix4x4> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMatrix4x4(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiMatrix4x4> array(Arena arena, AiMatrix4x4... structs) {
+    public static NativeStructArray<AiMatrix4x4> array(SegmentAllocator allocator, AiMatrix4x4... structs) {
         NativeStructArray<AiMatrix4x4> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMatrix4x4(segment),
             structs.length

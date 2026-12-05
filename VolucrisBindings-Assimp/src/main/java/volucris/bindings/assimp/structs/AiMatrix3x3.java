@@ -200,18 +200,18 @@ public final class AiMatrix3x3
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiMatrix3x3> array(Arena arena, int count) {
+    public static NativeStructArray<AiMatrix3x3> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMatrix3x3(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiMatrix3x3> array(Arena arena, AiMatrix3x3... structs) {
+    public static NativeStructArray<AiMatrix3x3> array(SegmentAllocator allocator, AiMatrix3x3... structs) {
         NativeStructArray<AiMatrix3x3> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMatrix3x3(segment),
             structs.length

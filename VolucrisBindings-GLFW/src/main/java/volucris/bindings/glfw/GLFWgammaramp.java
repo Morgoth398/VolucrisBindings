@@ -169,18 +169,18 @@ public final class GLFWgammaramp
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<GLFWgammaramp> array(Arena arena, int count) {
+    public static NativeStructArray<GLFWgammaramp> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWgammaramp(segment),
             count
         );
     }
     
-    public static NativeStructArray<GLFWgammaramp> array(Arena arena, GLFWgammaramp... structs) {
+    public static NativeStructArray<GLFWgammaramp> array(SegmentAllocator allocator, GLFWgammaramp... structs) {
         NativeStructArray<GLFWgammaramp> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWgammaramp(segment),
             structs.length

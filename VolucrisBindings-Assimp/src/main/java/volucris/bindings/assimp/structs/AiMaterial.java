@@ -127,18 +127,18 @@ public final class AiMaterial
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiMaterial> array(Arena arena, int count) {
+    public static NativeStructArray<AiMaterial> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMaterial(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiMaterial> array(Arena arena, AiMaterial... structs) {
+    public static NativeStructArray<AiMaterial> array(SegmentAllocator allocator, AiMaterial... structs) {
         NativeStructArray<AiMaterial> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMaterial(segment),
             structs.length

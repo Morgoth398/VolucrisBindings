@@ -132,18 +132,18 @@ public final class AiQuatKey
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiQuatKey> array(Arena arena, int count) {
+    public static NativeStructArray<AiQuatKey> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiQuatKey(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiQuatKey> array(Arena arena, AiQuatKey... structs) {
+    public static NativeStructArray<AiQuatKey> array(SegmentAllocator allocator, AiQuatKey... structs) {
         NativeStructArray<AiQuatKey> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiQuatKey(segment),
             structs.length

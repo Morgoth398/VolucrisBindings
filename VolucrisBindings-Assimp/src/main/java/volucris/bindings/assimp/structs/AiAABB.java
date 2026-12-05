@@ -110,18 +110,18 @@ public final class AiAABB
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiAABB> array(Arena arena, int count) {
+    public static NativeStructArray<AiAABB> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiAABB(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiAABB> array(Arena arena, AiAABB... structs) {
+    public static NativeStructArray<AiAABB> array(SegmentAllocator allocator, AiAABB... structs) {
         NativeStructArray<AiAABB> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiAABB(segment),
             structs.length

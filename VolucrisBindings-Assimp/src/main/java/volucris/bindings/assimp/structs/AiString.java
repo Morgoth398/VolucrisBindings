@@ -129,18 +129,18 @@ public final class AiString
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiString> array(Arena arena, int count) {
+    public static NativeStructArray<AiString> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiString(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiString> array(Arena arena, AiString... structs) {
+    public static NativeStructArray<AiString> array(SegmentAllocator allocator, AiString... structs) {
         NativeStructArray<AiString> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiString(segment),
             structs.length

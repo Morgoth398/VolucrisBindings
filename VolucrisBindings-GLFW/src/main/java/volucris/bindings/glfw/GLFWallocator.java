@@ -176,18 +176,18 @@ public final class GLFWallocator
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<GLFWallocator> array(Arena arena, int count) {
+    public static NativeStructArray<GLFWallocator> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWallocator(segment),
             count
         );
     }
     
-    public static NativeStructArray<GLFWallocator> array(Arena arena, GLFWallocator... structs) {
+    public static NativeStructArray<GLFWallocator> array(SegmentAllocator allocator, GLFWallocator... structs) {
         NativeStructArray<GLFWallocator> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWallocator(segment),
             structs.length

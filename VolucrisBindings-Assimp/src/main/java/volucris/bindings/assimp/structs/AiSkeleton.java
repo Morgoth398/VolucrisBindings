@@ -153,18 +153,18 @@ public final class AiSkeleton
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiSkeleton> array(Arena arena, int count) {
+    public static NativeStructArray<AiSkeleton> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiSkeleton(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiSkeleton> array(Arena arena, AiSkeleton... structs) {
+    public static NativeStructArray<AiSkeleton> array(SegmentAllocator allocator, AiSkeleton... structs) {
         NativeStructArray<AiSkeleton> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiSkeleton(segment),
             structs.length

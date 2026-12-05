@@ -140,18 +140,18 @@ public final class AiPlane
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiPlane> array(Arena arena, int count) {
+    public static NativeStructArray<AiPlane> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiPlane(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiPlane> array(Arena arena, AiPlane... structs) {
+    public static NativeStructArray<AiPlane> array(SegmentAllocator allocator, AiPlane... structs) {
         NativeStructArray<AiPlane> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiPlane(segment),
             structs.length

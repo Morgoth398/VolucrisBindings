@@ -141,18 +141,18 @@ public final class GLFWimage
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<GLFWimage> array(Arena arena, int count) {
+    public static NativeStructArray<GLFWimage> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWimage(segment),
             count
         );
     }
     
-    public static NativeStructArray<GLFWimage> array(Arena arena, GLFWimage... structs) {
+    public static NativeStructArray<GLFWimage> array(SegmentAllocator allocator, GLFWimage... structs) {
         NativeStructArray<GLFWimage> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWimage(segment),
             structs.length

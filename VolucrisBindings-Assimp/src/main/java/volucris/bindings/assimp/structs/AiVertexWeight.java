@@ -105,18 +105,18 @@ public final class AiVertexWeight
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiVertexWeight> array(Arena arena, int count) {
+    public static NativeStructArray<AiVertexWeight> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiVertexWeight(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiVertexWeight> array(Arena arena, AiVertexWeight... structs) {
+    public static NativeStructArray<AiVertexWeight> array(SegmentAllocator allocator, AiVertexWeight... structs) {
         NativeStructArray<AiVertexWeight> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiVertexWeight(segment),
             structs.length

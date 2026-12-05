@@ -125,18 +125,18 @@ public final class AiColor4D
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiColor4D> array(Arena arena, int count) {
+    public static NativeStructArray<AiColor4D> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiColor4D(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiColor4D> array(Arena arena, AiColor4D... structs) {
+    public static NativeStructArray<AiColor4D> array(SegmentAllocator allocator, AiColor4D... structs) {
         NativeStructArray<AiColor4D> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiColor4D(segment),
             structs.length

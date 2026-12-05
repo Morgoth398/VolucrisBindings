@@ -95,18 +95,18 @@ public final class AiVector2D
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiVector2D> array(Arena arena, int count) {
+    public static NativeStructArray<AiVector2D> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiVector2D(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiVector2D> array(Arena arena, AiVector2D... structs) {
+    public static NativeStructArray<AiVector2D> array(SegmentAllocator allocator, AiVector2D... structs) {
         NativeStructArray<AiVector2D> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiVector2D(segment),
             structs.length

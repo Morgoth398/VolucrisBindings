@@ -146,18 +146,18 @@ public final class AiFileIO
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiFileIO> array(Arena arena, int count) {
+    public static NativeStructArray<AiFileIO> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiFileIO(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiFileIO> array(Arena arena, AiFileIO... structs) {
+    public static NativeStructArray<AiFileIO> array(SegmentAllocator allocator, AiFileIO... structs) {
         NativeStructArray<AiFileIO> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiFileIO(segment),
             structs.length

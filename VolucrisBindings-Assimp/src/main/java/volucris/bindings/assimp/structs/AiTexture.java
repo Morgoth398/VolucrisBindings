@@ -220,18 +220,18 @@ public final class AiTexture
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiTexture> array(Arena arena, int count) {
+    public static NativeStructArray<AiTexture> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiTexture(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiTexture> array(Arena arena, AiTexture... structs) {
+    public static NativeStructArray<AiTexture> array(SegmentAllocator allocator, AiTexture... structs) {
         NativeStructArray<AiTexture> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiTexture(segment),
             structs.length

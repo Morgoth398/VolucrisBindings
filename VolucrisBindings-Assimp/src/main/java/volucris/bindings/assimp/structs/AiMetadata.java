@@ -139,18 +139,18 @@ public final class AiMetadata
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiMetadata> array(Arena arena, int count) {
+    public static NativeStructArray<AiMetadata> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMetadata(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiMetadata> array(Arena arena, AiMetadata... structs) {
+    public static NativeStructArray<AiMetadata> array(SegmentAllocator allocator, AiMetadata... structs) {
         NativeStructArray<AiMetadata> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMetadata(segment),
             structs.length

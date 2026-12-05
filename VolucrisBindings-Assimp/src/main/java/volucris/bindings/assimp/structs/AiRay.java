@@ -115,18 +115,18 @@ public final class AiRay
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiRay> array(Arena arena, int count) {
+    public static NativeStructArray<AiRay> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiRay(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiRay> array(Arena arena, AiRay... structs) {
+    public static NativeStructArray<AiRay> array(SegmentAllocator allocator, AiRay... structs) {
         NativeStructArray<AiRay> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiRay(segment),
             structs.length

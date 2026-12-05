@@ -269,18 +269,18 @@ public final class AiAnimation
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiAnimation> array(Arena arena, int count) {
+    public static NativeStructArray<AiAnimation> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiAnimation(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiAnimation> array(Arena arena, AiAnimation... structs) {
+    public static NativeStructArray<AiAnimation> array(SegmentAllocator allocator, AiAnimation... structs) {
         NativeStructArray<AiAnimation> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiAnimation(segment),
             structs.length

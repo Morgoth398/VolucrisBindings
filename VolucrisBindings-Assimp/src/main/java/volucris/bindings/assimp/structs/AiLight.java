@@ -447,18 +447,18 @@ public final class AiLight
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiLight> array(Arena arena, int count) {
+    public static NativeStructArray<AiLight> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiLight(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiLight> array(Arena arena, AiLight... structs) {
+    public static NativeStructArray<AiLight> array(SegmentAllocator allocator, AiLight... structs) {
         NativeStructArray<AiLight> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiLight(segment),
             structs.length

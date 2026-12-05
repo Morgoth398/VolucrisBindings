@@ -125,18 +125,18 @@ public final class AiQuaternion
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiQuaternion> array(Arena arena, int count) {
+    public static NativeStructArray<AiQuaternion> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiQuaternion(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiQuaternion> array(Arena arena, AiQuaternion... structs) {
+    public static NativeStructArray<AiQuaternion> array(SegmentAllocator allocator, AiQuaternion... structs) {
         NativeStructArray<AiQuaternion> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiQuaternion(segment),
             structs.length

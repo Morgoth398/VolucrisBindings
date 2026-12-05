@@ -297,18 +297,18 @@ public final class AiImporterDesc
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiImporterDesc> array(Arena arena, int count) {
+    public static NativeStructArray<AiImporterDesc> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiImporterDesc(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiImporterDesc> array(Arena arena, AiImporterDesc... structs) {
+    public static NativeStructArray<AiImporterDesc> array(SegmentAllocator allocator, AiImporterDesc... structs) {
         NativeStructArray<AiImporterDesc> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiImporterDesc(segment),
             structs.length

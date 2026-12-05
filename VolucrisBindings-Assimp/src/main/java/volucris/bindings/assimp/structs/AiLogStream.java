@@ -122,18 +122,18 @@ public final class AiLogStream
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiLogStream> array(Arena arena, int count) {
+    public static NativeStructArray<AiLogStream> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiLogStream(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiLogStream> array(Arena arena, AiLogStream... structs) {
+    public static NativeStructArray<AiLogStream> array(SegmentAllocator allocator, AiLogStream... structs) {
         NativeStructArray<AiLogStream> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiLogStream(segment),
             structs.length

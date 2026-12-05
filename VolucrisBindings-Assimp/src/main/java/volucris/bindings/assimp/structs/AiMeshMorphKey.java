@@ -154,18 +154,18 @@ public final class AiMeshMorphKey
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiMeshMorphKey> array(Arena arena, int count) {
+    public static NativeStructArray<AiMeshMorphKey> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMeshMorphKey(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiMeshMorphKey> array(Arena arena, AiMeshMorphKey... structs) {
+    public static NativeStructArray<AiMeshMorphKey> array(SegmentAllocator allocator, AiMeshMorphKey... structs) {
         NativeStructArray<AiMeshMorphKey> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMeshMorphKey(segment),
             structs.length

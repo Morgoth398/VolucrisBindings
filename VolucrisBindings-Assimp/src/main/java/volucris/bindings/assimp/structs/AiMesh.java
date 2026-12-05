@@ -625,18 +625,18 @@ public final class AiMesh
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiMesh> array(Arena arena, int count) {
+    public static NativeStructArray<AiMesh> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMesh(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiMesh> array(Arena arena, AiMesh... structs) {
+    public static NativeStructArray<AiMesh> array(SegmentAllocator allocator, AiMesh... structs) {
         NativeStructArray<AiMesh> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMesh(segment),
             structs.length

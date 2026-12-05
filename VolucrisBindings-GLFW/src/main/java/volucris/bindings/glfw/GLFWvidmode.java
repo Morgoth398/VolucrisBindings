@@ -187,18 +187,18 @@ public final class GLFWvidmode
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<GLFWvidmode> array(Arena arena, int count) {
+    public static NativeStructArray<GLFWvidmode> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWvidmode(segment),
             count
         );
     }
     
-    public static NativeStructArray<GLFWvidmode> array(Arena arena, GLFWvidmode... structs) {
+    public static NativeStructArray<GLFWvidmode> array(SegmentAllocator allocator, GLFWvidmode... structs) {
         NativeStructArray<GLFWvidmode> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWvidmode(segment),
             structs.length

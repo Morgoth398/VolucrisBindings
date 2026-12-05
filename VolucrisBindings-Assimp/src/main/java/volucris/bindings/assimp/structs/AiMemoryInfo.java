@@ -214,18 +214,18 @@ public final class AiMemoryInfo
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiMemoryInfo> array(Arena arena, int count) {
+    public static NativeStructArray<AiMemoryInfo> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMemoryInfo(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiMemoryInfo> array(Arena arena, AiMemoryInfo... structs) {
+    public static NativeStructArray<AiMemoryInfo> array(SegmentAllocator allocator, AiMemoryInfo... structs) {
         NativeStructArray<AiMemoryInfo> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMemoryInfo(segment),
             structs.length

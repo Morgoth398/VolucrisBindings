@@ -108,18 +108,18 @@ public final class AiMeshKey
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiMeshKey> array(Arena arena, int count) {
+    public static NativeStructArray<AiMeshKey> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMeshKey(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiMeshKey> array(Arena arena, AiMeshKey... structs) {
+    public static NativeStructArray<AiMeshKey> array(SegmentAllocator allocator, AiMeshKey... structs) {
         NativeStructArray<AiMeshKey> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMeshKey(segment),
             structs.length

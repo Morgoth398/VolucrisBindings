@@ -116,18 +116,18 @@ public final class GLFWgamepadstate
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<GLFWgamepadstate> array(Arena arena, int count) {
+    public static NativeStructArray<GLFWgamepadstate> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWgamepadstate(segment),
             count
         );
     }
     
-    public static NativeStructArray<GLFWgamepadstate> array(Arena arena, GLFWgamepadstate... structs) {
+    public static NativeStructArray<GLFWgamepadstate> array(SegmentAllocator allocator, GLFWgamepadstate... structs) {
         NativeStructArray<GLFWgamepadstate> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new GLFWgamepadstate(segment),
             structs.length

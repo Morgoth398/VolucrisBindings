@@ -122,18 +122,18 @@ public final class AiColor3D
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiColor3D> array(Arena arena, int count) {
+    public static NativeStructArray<AiColor3D> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiColor3D(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiColor3D> array(Arena arena, AiColor3D... structs) {
+    public static NativeStructArray<AiColor3D> array(SegmentAllocator allocator, AiColor3D... structs) {
         NativeStructArray<AiColor3D> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiColor3D(segment),
             structs.length

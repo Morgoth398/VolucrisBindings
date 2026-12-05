@@ -140,18 +140,18 @@ public final class AiMeshMorphAnim
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiMeshMorphAnim> array(Arena arena, int count) {
+    public static NativeStructArray<AiMeshMorphAnim> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMeshMorphAnim(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiMeshMorphAnim> array(Arena arena, AiMeshMorphAnim... structs) {
+    public static NativeStructArray<AiMeshMorphAnim> array(SegmentAllocator allocator, AiMeshMorphAnim... structs) {
         NativeStructArray<AiMeshMorphAnim> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiMeshMorphAnim(segment),
             structs.length

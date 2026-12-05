@@ -291,18 +291,18 @@ public final class AiAnimMesh
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiAnimMesh> array(Arena arena, int count) {
+    public static NativeStructArray<AiAnimMesh> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiAnimMesh(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiAnimMesh> array(Arena arena, AiAnimMesh... structs) {
+    public static NativeStructArray<AiAnimMesh> array(SegmentAllocator allocator, AiAnimMesh... structs) {
         NativeStructArray<AiAnimMesh> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiAnimMesh(segment),
             structs.length

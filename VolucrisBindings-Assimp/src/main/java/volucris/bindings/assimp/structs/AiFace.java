@@ -134,18 +134,18 @@ public final class AiFace
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiFace> array(Arena arena, int count) {
+    public static NativeStructArray<AiFace> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiFace(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiFace> array(Arena arena, AiFace... structs) {
+    public static NativeStructArray<AiFace> array(SegmentAllocator allocator, AiFace... structs) {
         NativeStructArray<AiFace> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiFace(segment),
             structs.length

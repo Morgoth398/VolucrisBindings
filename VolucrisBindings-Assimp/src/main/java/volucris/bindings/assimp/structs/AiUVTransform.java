@@ -152,18 +152,18 @@ public final class AiUVTransform
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiUVTransform> array(Arena arena, int count) {
+    public static NativeStructArray<AiUVTransform> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiUVTransform(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiUVTransform> array(Arena arena, AiUVTransform... structs) {
+    public static NativeStructArray<AiUVTransform> array(SegmentAllocator allocator, AiUVTransform... structs) {
         NativeStructArray<AiUVTransform> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiUVTransform(segment),
             structs.length

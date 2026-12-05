@@ -130,18 +130,18 @@ public final class AiVectorKey
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiVectorKey> array(Arena arena, int count) {
+    public static NativeStructArray<AiVectorKey> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiVectorKey(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiVectorKey> array(Arena arena, AiVectorKey... structs) {
+    public static NativeStructArray<AiVectorKey> array(SegmentAllocator allocator, AiVectorKey... structs) {
         NativeStructArray<AiVectorKey> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiVectorKey(segment),
             structs.length

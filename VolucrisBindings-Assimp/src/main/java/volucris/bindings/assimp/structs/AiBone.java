@@ -230,18 +230,18 @@ public final class AiBone
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiBone> array(Arena arena, int count) {
+    public static NativeStructArray<AiBone> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiBone(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiBone> array(Arena arena, AiBone... structs) {
+    public static NativeStructArray<AiBone> array(SegmentAllocator allocator, AiBone... structs) {
         NativeStructArray<AiBone> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiBone(segment),
             structs.length

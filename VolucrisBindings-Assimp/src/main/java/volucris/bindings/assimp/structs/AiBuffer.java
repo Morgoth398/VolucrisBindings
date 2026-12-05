@@ -118,18 +118,18 @@ public final class AiBuffer
         return new NativeStructArray<>(this);
     }
     
-    public static NativeStructArray<AiBuffer> array(Arena arena, int count) {
+    public static NativeStructArray<AiBuffer> array(SegmentAllocator allocator, int count) {
         return new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiBuffer(segment),
             count
         );
     }
     
-    public static NativeStructArray<AiBuffer> array(Arena arena, AiBuffer... structs) {
+    public static NativeStructArray<AiBuffer> array(SegmentAllocator allocator, AiBuffer... structs) {
         NativeStructArray<AiBuffer> array = new NativeStructArray<>(
-            arena,
+            allocator,
             LAYOUT,
             segment -> new AiBuffer(segment),
             structs.length
