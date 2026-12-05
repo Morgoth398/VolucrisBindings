@@ -55,10 +55,10 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.11.0</version>
+				<version>3.16.0</version>
 				<configuration>
-					<source>26</source>
-					<target>26</target>
+					<source>27</source>
+					<target>27</target>
 					<compilerArgs>
 						<arg>--enable-preview</arg>
 					</compilerArgs>
@@ -84,7 +84,7 @@
 					<show>private</show>
 					<nohelp>true</nohelp>
 					<additionalJOptions>--enable-preview</additionalJOptions>
-					<source>26</source>
+					<source>27</source>
 				</configuration>
 				<executions>
 					<execution>
