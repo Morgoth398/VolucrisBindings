@@ -9,7 +9,7 @@ Windows (x64), Linux (x64 and arm64) and Mac (arm64) are directly supported.
 All native libraries were build using github workflows that can be found in this [folder](./.github/workflows/).
 
 # Getting Started
-All bindings require Java 26 and preview features enabled.
+All bindings require Java 27 and preview features enabled.
 
 Due to the introduction of [restricted methods](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/doc-files/RestrictedMethods.html), it is recommended (and in later versions required) to run applications using these bindings with the VM argument ```--enable-native-access=ALL-UNNAMED```.
 
